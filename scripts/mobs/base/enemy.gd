@@ -11,10 +11,13 @@ func play_appear_animation() -> GDScriptFunctionState:
 	return yield(_tween_animations.animation_appear(_sprite), 'completed')
 	
 func add_target_animation() -> void:
-	_sprite_animations.add_animation("target", self)
+	Utility.print_debug("CALLING add_target_animation()", self)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.TARGET, self)
 	
 func remove_target_animation() -> void:
-	_sprite_animations.remove_animation("target", self)
+	print_stack()
+	Utility.print_debug("CALLING remove_target_animation()", self)
+	_sprite_animations.remove_animation(SpriteAnimations2D.TYPE.TARGET, self)
 	
 func sort_by_distance(a, b) -> bool:
 	var pos:Vector2 = target.position / grid_size

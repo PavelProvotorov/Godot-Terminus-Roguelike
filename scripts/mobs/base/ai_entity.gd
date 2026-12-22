@@ -132,6 +132,22 @@ func get_nearby_doors() -> Array:
 	
 	return nearby_doors
 	
+func get_nearby_items() -> Array:
+	var items: Array = get_tree().get_nodes_in_group('ITEM')
+	var nearby_items: Array = []
+	var directions: Array = [
+		position + (Vector2.UP * grid_size),
+		position + (Vector2.DOWN * grid_size),
+		position + (Vector2.LEFT * grid_size),
+		position + (Vector2.RIGHT * grid_size)
+	]
+	
+	for item in items:
+		if item.rect_position in directions:
+			nearby_items.append(item) 
+			
+	return nearby_items
+	
 func target_in_sight() -> bool:
 	var self_pos = self.position
 	var target_pos = target.position
@@ -188,5 +204,6 @@ func play_animation(play:bool) -> void:
 		_sprite.stop()
 		
 func receive_damage(attacker: Node, damage:int, true_damage:bool = false) -> int:
-	_audio.play_sound(self.position, Resources.SOUNDS.hit_0)
+#	_audio.play_sound(self.position, Resources.SOUNDS.hit_0)
+	play_random_hit_sound()
 	return .receive_damage(attacker, damage, true_damage)

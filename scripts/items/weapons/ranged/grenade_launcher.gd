@@ -22,7 +22,7 @@ func on_use(origin_pos:Vector2, impact_pos:Vector2) -> void:
 	_audio.play_sound(_entity.position, Resources.SOUNDS.explosion_0)
 	
 	for cell in cells:
-		_sprite_animations.add_animation('explosion', self.level, true, cell)
+		_sprite_animations.add_animation(SpriteAnimations2D.TYPE.EXPLOSION, self.level, cell)
 		self.level.add_decorative_sprite(Resources.sprite_crack.instance(), cell)
 	
 func get_targets(origin_pos:Vector2, impact_pos:Vector2) -> Array:

@@ -12,7 +12,10 @@ static func print_debug(msg:String, node=null) -> void:
 
 func call_funcref(hook:FuncRef, args:Array=[]):
 	if hook is FuncRef and hook.is_valid():
-		print("CALLING FUNCREF: ", hook.function, " ", args)
+		Utility.print_debug("CALLING FUNCREF: {func} | {args}".format({
+			"func": hook.function,
+			"args": args,
+		}), self)
 		return hook.call_funcv(args)
 
 func get_chance(percentage:int) -> bool:

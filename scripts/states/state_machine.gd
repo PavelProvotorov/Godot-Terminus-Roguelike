@@ -18,7 +18,12 @@ func change_state(state_name: String, data:Dictionary = {}) -> void:
 		
 		current_state.disable_state(data)
 		
-		print("CHANGED STATE TO: " + upper_state_name)
+		
+		Utility.print_debug("CHANGED STATE FROM <{old_state}> TO <{new_state}>".format({
+			"old_state": current_state.name.to_upper(),
+			"new_state": upper_state_name
+		}), self)
+		
 		current_state = STATE.get(upper_state_name)
 		
 		var check = current_state.check(data)

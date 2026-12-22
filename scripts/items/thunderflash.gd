@@ -21,7 +21,7 @@ func on_use() -> void:
 	for cell in visible_cells:
 		var final_cell = cell * grid_size
 		if final_cell != _entity.position:
-			_sprite_animations.add_animation('spark', self.level, true, final_cell)
+			_sprite_animations.add_animation(SpriteAnimations2D.TYPE.SPARK, self.level, final_cell)
 		
 	for target in targets:
 		target.add_buff('stun', 4, true)

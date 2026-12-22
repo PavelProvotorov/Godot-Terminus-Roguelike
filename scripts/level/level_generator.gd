@@ -206,18 +206,30 @@ func generator_get_rooms(tile:int):
 func generator_add_passages() -> void:
 	var exit:Vector2
 	var entrance:Vector2
-	var cells = _tilemap.get_used_cells_by_id(TILES.FLOOR)
+	var cells = _tilemap.get_used_cells_by_id(TILES.WALL)
 	
 	cells.shuffle()
-	entrance = cells.pick_random()
-	generator_add_entrance(entrance)
+#	generator_add_entrance(entrance)
 	
 	for cell in cells:
-		exit = cell
-		if cell.distance_to(entrance) >= 8:
+		var wall_count = util_count_nearby_tiles_8(cell, [TILES.WALL])
+		var floor_count = util_count_nearby_tiles_4(cell, [TILES.FLOOR])
+		
+		if wall_count >= 5 and wall_count <= 6 and floor_count >= 1:
+			entrance = cell
+			cells.erase(cell)
+			generator_add_entrance(cell)
 			break
-			
-	generator_add_exit(exit)
+	
+	for cell in cells:
+		var wall_count = util_count_nearby_tiles_8(cell, [TILES.WALL])
+		var floor_count = util_count_nearby_tiles_4(cell, [TILES.FLOOR])
+		
+		if wall_count >= 5 and wall_count <= 6 and  floor_count >= 1 and cell.distance_to(entrance) >= 8:
+			exit = cell
+			cells.erase(cell)
+			generator_add_exit(exit)
+			break 
 	pass
 
 func generator_add_entrance(cell:Vector2) -> void:

@@ -24,6 +24,6 @@ func get_targets(origin_pos:Vector2, impact_pos:Vector2) -> Array:
 func get_damage(distance:int, offset:int) -> int:
 	if offset > 0:
 		return damage
-	if distance > 1 and Utility.get_chance(30 + (distance * 5)):
+	if distance > 1 and Utility.get_chance(30 + (distance * 8)):
 		return damage + 2
 	return damage

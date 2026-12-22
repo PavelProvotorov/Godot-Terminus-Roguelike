@@ -4,6 +4,7 @@ func _ready():
 	behaviours = [
 		RangedBehaviour.new(self, {
 			"post_hook": funcref(self, "post_ranged"),
+			"sfx": Resources.SOUNDS.acid
 		}),
 		MeleeBehaviour.new(self, {
 			"post_hook": funcref(self, "post_melee"),

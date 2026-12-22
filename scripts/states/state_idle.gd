@@ -44,7 +44,6 @@ func _input(event):
 		state_inventory()
 
 func _on_state_enabled(data: Dictionary) -> void:
-	get_tree().call_group("ENEMY", "remove_target_animation")
 	_player.set_idle_animation()
 	
 func _on_state_disabled(data: Dictionary) -> void:

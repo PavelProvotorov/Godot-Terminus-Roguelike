@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/hit_2.ogg-f5b81ee3e3980db31ea1659a84a65ac0.oggstr"
+
+[deps]
+
+source_file="res://sfx/hit_2.ogg"
+dest_files=[ "res://.import/hit_2.ogg-f5b81ee3e3980db31ea1659a84a65ac0.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

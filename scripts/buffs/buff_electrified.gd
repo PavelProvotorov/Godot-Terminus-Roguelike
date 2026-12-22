@@ -25,7 +25,7 @@ func _on_buff_tick_hook() -> void:
 	for entity in entities:
 		if Utility.get_chance(25 + (charge * 10)):
 			_audio.play_sound(entity.position, Resources.SOUNDS.zap)
-			_sprite_animations.add_animation('spark', self.level, true, entity.position)
+			_sprite_animations.add_animation(SpriteAnimations2D.TYPE.SPARK, self.level, entity.position)
 			entity.receive_damage(self, 1)
 			zapped = true
 			

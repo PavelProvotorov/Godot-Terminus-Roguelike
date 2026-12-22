@@ -45,7 +45,7 @@ func _callback(success:bool, collider:Entity2D) -> void:
 		var modified_damage = weapon_damage + _entity.melee_damage
 		
 		_audio.play_sound(_entity.position, _config.get("sfx", Resources.SOUNDS.hit_0))
-		_sprite_animations.add_animation('slash', _entity.level, true, target.position)
+		_sprite_animations.add_animation(SpriteAnimations2D.TYPE.SLASH, _entity.level, target.position)
 		var received_damage:int = target.receive_damage(_entity, modified_damage)
 		
 		var on_damage_hook = Utility.call_funcref(_config.get("on_damage", null), [

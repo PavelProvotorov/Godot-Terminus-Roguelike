@@ -10,8 +10,8 @@ func _ready():
 	blood = Blood.COLOUR.GREY
 	speed = 2
 	attack_range = 1
-	health = 5
+	health = 4
 	melee_damage = 2
 	
 func post_melee():
-	if get_chance(25): target.add_buff('bleed', 3)
+	if get_chance(25): target.add_buff('bleed', 2)

@@ -14,7 +14,7 @@ func on_check() -> bool:
 func on_use() -> void:
 	var cells:Array = self.level.get_entity_free_cells()
 	var new_pos = cells.pick_random() * 8
-	_sprite_animations.add_animation('teleport', self.level, true, _entity.position)
-	_sprite_animations.add_animation('teleport', self.level, true, new_pos)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.TELEPORT, self.level, _entity.position)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.TELEPORT, self.level, new_pos)
 	_entity.update_position(new_pos)
 	_audio.play_sound(new_pos, Resources.SOUNDS.teleport)

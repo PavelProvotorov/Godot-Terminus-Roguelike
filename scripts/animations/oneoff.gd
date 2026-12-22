@@ -1,4 +1,5 @@
 extends AnimatedSprite
+class_name OneOffAnimation
 
 func _init():
 	connect("animation_finished", self, '_on_animation_finished')

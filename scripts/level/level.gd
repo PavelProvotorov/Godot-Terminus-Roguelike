@@ -69,6 +69,10 @@ func generate_level(is_custom:bool):
 	if not is_custom:
 		_generator = Generator2D.new(_tilemap_logic)
 		
+		if not get_entrance() or not get_exit():
+			Events.emit_signal("level_generation_failed", self)
+			return
+		
 		_decorator = Decorator2D.new(
 			_tilemap_decor,
 			_tilemap_base,
@@ -112,7 +116,7 @@ func generate_level(is_custom:bool):
 	populate_level()
 	
 	print("----------------------------------")
-	print("LEVEL GENERATION COMPLETE")
+	Utility.print_debug("LEVEL GENERATION COMPLETE", self)
 	Events.emit_signal("level_generation_complete", self)
 
 func populate_level():
@@ -309,9 +313,17 @@ func is_tile_blocking(cell:Vector2) -> bool:
 	]
 	return blocking_tiles.has(_tilemap_logic.get_cellv(cell))
 	
-func get_entrance() -> Vector2:
-	var entrance = _tilemap_logic.get_used_cells_by_id(TILES.ENTRANCE)[0]
-	return _tilemap_logic.map_to_world(entrance)
+func get_exit():
+	var cells:Array = _tilemap_logic.get_used_cells_by_id(TILES.EXIT)
+	if cells.size() == 0:
+		return null
+	return _tilemap_logic.map_to_world(cells[0])
+	
+func get_entrance():
+	var cells = _tilemap_logic.get_used_cells_by_id(TILES.ENTRANCE)
+	if cells.size() == 0:
+		return null
+	return _tilemap_logic.map_to_world(cells[0])
 
 func get_light_level():
 	return light_level

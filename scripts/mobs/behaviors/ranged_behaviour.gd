@@ -17,9 +17,13 @@ func check() -> bool:
 	return false
 	
 func _handler() -> void:
+	var sfx = _config.get("sfx", null)
 	var start = _entity.position
 	var end = _entity.path[1] * GRID_SIZE
 	var target = _entity.target
+	
+	if sfx:
+		_audio.play_sound(_entity.position, sfx)
 	
 	_entity.set_sprite_direction(start, end)
 	target.receive_damage(_entity, _entity.ranged_damage)

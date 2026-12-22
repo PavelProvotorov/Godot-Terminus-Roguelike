@@ -28,5 +28,5 @@ func on_use(origin_pos:Vector2, impact_pos:Vector2) -> void:
 	impact_positions.append(impact_pos)
 	
 	for cell in get_reachable_cells(impact_positions, impact_pos):
-		_sprite_animations.add_animation('explosion', self.level, true, cell)
+		_sprite_animations.add_animation(SpriteAnimations2D.TYPE.EXPLOSION, self.level, cell)
 		self.level.add_decorative_sprite(Resources.sprite_crack.instance(), cell)

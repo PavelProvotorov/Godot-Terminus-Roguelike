@@ -30,8 +30,7 @@ func _handler() -> void:
 	if animation:
 		_entity._sprite_animations.add_animation(
 			animation, 
-			_entity.level, 
-			true, 
+			_entity.level,
 			_entity.position
 		)
 	

@@ -18,9 +18,8 @@ func get_damage(distance:int, offset:int) -> int:
 	return damage
 	
 func on_use(origin_pos:Vector2, impact_pos:Vector2) -> void:
-	var trigger_stun = Utility.get_chance(35)
 	
-	if not trigger_stun:
+	if not Utility.get_chance(35):
 		return
 	
 	var nearby_cells = Utility.get_nearby_cells_8(origin_pos)
@@ -29,10 +28,11 @@ func on_use(origin_pos:Vector2, impact_pos:Vector2) -> void:
 		impact_pos
 	)
 	
+	_audio.play_sound(_entity.position, Resources.SOUNDS.zap)
 	for entity in entities:
 		if _entity.is_entity_hostile(entity):
-			entity.add_buff('stun', 2)
+			entity.receive_damage(_entity, 1)
 	
 	for cell in nearby_cells:
 		if not self.level.is_tile_blocking(cell / grid_size):
-			_sprite_animations.add_animation('spark', self.level, true, cell)
+			_sprite_animations.add_animation(SpriteAnimations2D.TYPE.SPARK, self.level, cell)

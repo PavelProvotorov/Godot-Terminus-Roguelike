@@ -11,6 +11,7 @@ func _ready():
 	Events.connect("game_started", self, "_on_game_started")
 	Events.connect("level_descended", self, "_on_level_descended")
 	Events.connect("level_generation_complete", self, "_on_level_generation_complete")
+	Events.connect("level_generation_failed", self, "_on_level_generation_failed")
 
 func _on_game_started():
 	load_next_level()
@@ -50,12 +51,18 @@ func load_next_level():
 	var config = Resources.level_configuration
 	var current_depth = Global.get_depth()
 	var next_scene:PackedScene = config.get(current_depth, 0).get('scene', Resources.factory_scene)
-	if OS.is_debug_build(): print("LEVEL DEPTH IS: ", Global.get_depth())
+	Utility.print_debug("LEVEL DEPTH IS: {depth}".format({"depth": Global.get_depth()}), self)
 	_game_canvas.add_child(next_scene.instance())
 	
 func _on_level_generation_complete(level:Level) -> void:
 	yield(play_transition_out(), "completed")
 	level.process_queue()
+	
+func _on_level_generation_failed(level:Level) -> void:
+	Utility.print_debug("LEVEL GENERATION FAILED - RECREATING: ", level)
+	_game_canvas.remove_child(level.get_parent())
+	level.get_parent().queue_free()
+	load_next_level()
 	
 func play_fade_in():
 	_transition.play("fade_in")

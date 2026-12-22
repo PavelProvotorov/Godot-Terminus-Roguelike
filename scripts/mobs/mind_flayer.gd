@@ -19,9 +19,9 @@ func post_ranged() -> void:
 	var self_pos = self.position
 	var target_pos = target.position
 	
-	_sprite_animations.add_animation('teleport', self.level, true, self_pos)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.TELEPORT, self.level, self_pos)
 	_audio.play_sound(self_pos, Resources.SOUNDS.teleport)
-	_sprite_animations.add_animation('teleport', self.level, true, target_pos)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.TELEPORT, self.level, target_pos)
 	
 	target.update_position(self_pos, false)
 	self.update_position(target_pos, false)
@@ -30,8 +30,8 @@ func post_melee() -> void:
 	var cells:Array = self.level.get_entity_free_cells()
 	var new_pos = cells.pick_random() * 8
 	
-	_sprite_animations.add_animation('teleport', self.level, true, target.position)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.TELEPORT, self.level, target.position)
 	target.update_position(new_pos)
 	_audio.play_sound(new_pos, Resources.SOUNDS.teleport)
 	
-	_sprite_animations.add_animation('teleport', self.level, true, new_pos)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.TELEPORT, self.level, new_pos)

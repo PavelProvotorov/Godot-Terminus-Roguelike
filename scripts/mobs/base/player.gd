@@ -35,7 +35,7 @@ func _process(delta):
 #		add_buff('thorns', 20, true)
 		add_buff('regeneration', 10, true)
 		recharge_ammo(10)
-		_sprite_animations.add_animation('explosion', self.level, true, self.position)
+		_sprite_animations.add_animation(SpriteAnimations2D.TYPE.EXPLOSION, self.level, self.position)
 #		self.level.generate_level(false)
 	pass
 
@@ -219,7 +219,7 @@ func _on_start_turn() -> void:
 func handle_death() -> void:
 	var tree = get_tree()
 	var parent = self.get_parent()
-	_sprite_animations.add_animation('skull', self.level, true, self.position)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.SKULL, self.level, self.position)
 	parent.remove_child(self)
 	var timer = tree.create_timer(1.2)
 	yield(timer, "timeout")
@@ -241,7 +241,8 @@ func get_visibility():
 	return max(min_visibility, modified_visibility)
 	
 func receive_damage(attacker: Node, damage:int, true_damage:bool = false) -> int:
-	_audio.play_sound(self.position, Resources.SOUNDS.hit_0)
+	play_random_hit_sound()
+#	_audio.play_sound(self.position, Resources.SOUNDS.hit_0)
 	return .receive_damage(attacker, damage, true_damage)
 	
 func update_position(pos:Vector2, free_previous:bool = true) -> void:

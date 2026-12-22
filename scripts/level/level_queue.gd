@@ -20,7 +20,7 @@ func process_queue() -> void:
 	var next_node = queue[0]
 #	print("PROCESSING QUEUE: ", next_node)
 	if self.has_node(str(next_node)):
-		print("CURRENTLY MOVING: ", next_node)
+		Utility.print_debug("CURRENTLY MOVING: {target}".format({"target": next_node}), self)
 		next_node.emit_signal("start_turn")
 	else:
 #		print("QUEUE NODE DOES NOT EXIST: ", next_node)
@@ -28,19 +28,19 @@ func process_queue() -> void:
 		process_queue()
 
 func build_queue() -> void:
-	print("BUILDING QUEUE BY: ", self)
+	Utility.print_debug("BUILDING QUEUE", self)
 	queue = []
 	queue.append_array(_tree.get_nodes_in_group("ENTITY_AI"))
 	queue.append_array(_tree.get_nodes_in_group("PLAYER"))
-	print("QUEUE:", queue)
+	Utility.print_debug("QUEUE: {queue}".format({"queue": queue}), self)
 
 func _on_end_turn(node:Node) -> void:
 	queue.erase(node)
 	Callback.trigger(Callback.TYPE.PROCESS_QUEUE, [])
 
 func _on_force_queue_processing() -> void:
-	print("----------------------------------")
-	print("FORCING QUEUE PROCESSING")
+	Utility.print_debug("----------------------------------", null)
+	Utility.print_debug("FORCING QUEUE PROCESSING", self)
 	process_queue()
 
 func _on_tree_exiting():

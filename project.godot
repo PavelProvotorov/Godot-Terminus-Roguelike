@@ -164,6 +164,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/music.gd"
 }, {
+"base": "AnimatedSprite",
+"class": "OneOffAnimation",
+"language": "GDScript",
+"path": "res://scripts/animations/oneoff.gd"
+}, {
 "base": "BaseBehaviour",
 "class": "OpenDoorBehaviour",
 "language": "GDScript",
@@ -173,6 +178,11 @@ _global_script_classes=[ {
 "class": "PathFinding2D",
 "language": "GDScript",
 "path": "res://scripts/level/level_pathfinding.gd"
+}, {
+"base": "BaseBehaviour",
+"class": "PickupItemBehaviour",
+"language": "GDScript",
+"path": "res://scripts/mobs/behaviors/pickup_item_behaviour.gd"
 }, {
 "base": "Entity2D",
 "class": "Player",
@@ -234,11 +244,6 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scripts/shadowcasting.gd"
 }, {
-"base": "BaseBehaviour",
-"class": "TestBehaviour",
-"language": "GDScript",
-"path": "res://scripts/mobs/behaviors/test_behaviour.gd"
-}, {
 "base": "Node",
 "class": "TextAnimations2D",
 "language": "GDScript",
@@ -296,8 +301,10 @@ _global_script_class_icons={
 "MeleeItem": "",
 "MoveBehaviour": "",
 "Music": "",
+"OneOffAnimation": "",
 "OpenDoorBehaviour": "",
 "PathFinding2D": "",
+"PickupItemBehaviour": "",
 "Player": "",
 "Queue": "",
 "RallyBehaviour": "",
@@ -310,7 +317,6 @@ _global_script_class_icons={
 "State": "",
 "StateMachine": "",
 "SymmetricShadowcasting2D": "",
-"TestBehaviour": "",
 "TextAnimations2D": "",
 "ThrowItem": "",
 "TweenAnimation2D": "",

@@ -5,7 +5,7 @@ onready var level setget set_level, get_level
 onready var _audio:Audio2D = Audio2D.new()
 onready var _text_animations = TextAnimations2D.new()
 onready var _tween_animations = TweenAnimation2D.new(self)
-onready var _sprite_animations = SpriteAnimations2D.new()
+onready var _sprite_animations:SpriteAnimations2D = SpriteAnimations2D.new()
 onready var _collision_shape:CollisionShape2D = $CollisionShape2D
 onready var _buff_manager:BuffManager = $BuffManager
 onready var _hit_flash = $HitFlashAnimation
@@ -116,6 +116,17 @@ func recharge_ammo(recharge:int) -> bool:
 		var value = min(recharge, max_ammo - ammo)
 		self.ammo += value
 		_text_animations.display_recharge_number(value, position)
+		return true
+	return false
+	
+func whitdraw_ammo(amount:int) -> bool:
+	if (ammo <= 0):
+		return false
+		
+	if (ammo >= 0):
+		var value = max(0, amount)
+		self.ammo -= value
+		_text_animations.display_whitdraw_number(value, position)
 		return true
 	return false
 
@@ -231,6 +242,22 @@ func is_entity_hostile(entity:Entity2D) -> bool:
 		if entity.is_in_group(group):
 			return true
 	return false
+	
+func play_random_hit_sound() -> void:
+	var sounds:Array = [
+		Resources.SOUNDS.hit_1,
+		Resources.SOUNDS.hit_2,
+		Resources.SOUNDS.hit_3,
+		Resources.SOUNDS.hit_4,
+		Resources.SOUNDS.hit_5,
+		Resources.SOUNDS.hit_6,
+		Resources.SOUNDS.hit_7,
+		Resources.SOUNDS.hit_8,
+		Resources.SOUNDS.hit_9,
+		Resources.SOUNDS.hit_10,
+	]
+	var sfx = sounds.pick_random()
+	_audio.play_sound(self.position, sfx)
 	
 func get_speed() -> int:
 	return _buff_manager.get_modified_speed(speed)

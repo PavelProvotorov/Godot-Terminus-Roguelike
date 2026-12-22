@@ -15,8 +15,8 @@ var min_item_count:int = 0
 
 func _ready():
 	_grid.connect("child_exiting_tree", self, "_on_child_exiting_tree")
-	var ranged_weapon_instance:Item = Resources.weapon_sniper_rifle.instance()
-	var melee_weapon_instance:Item = Resources.weapon_shield.instance()
+	var ranged_weapon_instance:Item = Resources.weapon_grenade_launcher.instance()
+	var melee_weapon_instance:Item = Resources.weapon_hammer.instance()
 	ranged_weapon_instance._entity = Global.get_player()
 	melee_weapon_instance._entity = Global.get_player()
 	_ranged_weapon_slot.add_child(ranged_weapon_instance)
@@ -65,12 +65,12 @@ func switch_selected_item(index:int) -> void:
 		final_index += size
 
 	selected_item = get_stored_items()[final_index]
-	_sprite_animations.add_animation("selected", selected_item)
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.SELECTED, selected_item)
 	set_description()
 
 func clear_selection() -> void:
 	if selected_item != null:
-		_sprite_animations.remove_animation("selected", selected_item)
+		_sprite_animations.remove_animation(SpriteAnimations2D.TYPE.SELECTED, selected_item)
 
 func clear_description() -> void:
 	if _description != null:

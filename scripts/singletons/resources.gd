@@ -74,6 +74,10 @@ onready var obj_corner_vent_1 = load("res://scenes/furniture/CornerVent1.tscn")
 onready var obj_corner_vent_2 = load("res://scenes/furniture/CornerVent2.tscn")
 onready var obj_corner_vent_3 = load("res://scenes/furniture/CornerVent3.tscn")
 onready var obj_corner_vent_4 = load("res://scenes/furniture/CornerVent4.tscn")
+onready var obj_placeholder = load("res://scenes/furniture/Placeholder.tscn")
+onready var obj_observability = load("res://scenes/furniture/Observability.tscn")
+onready var obj_pipe = load("res://scenes/furniture/Pipe.tscn")
+onready var obj_windtrap = load("res://scenes/furniture/Windtrap.tscn")
 
 const sfx_2D = preload("res://scenes/Sfx2D.tscn")
 const sfx = preload("res://scenes/Sfx.tscn")
@@ -83,6 +87,16 @@ const SOUNDS = {
 	move = preload("res://sfx/move.ogg"),
 	pickup_0 = preload("res://sfx/pickup_0.ogg"),
 	hit_0 = preload("res://sfx/hit_0.ogg"),
+	hit_1 = preload("res://sfx/hit_1.ogg"),
+	hit_2 = preload("res://sfx/hit_2.ogg"),
+	hit_3 = preload("res://sfx/hit_3.ogg"),
+	hit_4 = preload("res://sfx/hit_4.ogg"),
+	hit_5 = preload("res://sfx/hit_5.ogg"),
+	hit_6 = preload("res://sfx/hit_6.ogg"),
+	hit_7 = preload("res://sfx/hit_7.ogg"),
+	hit_8 = preload("res://sfx/hit_8.ogg"),
+	hit_9 = preload("res://sfx/hit_9.ogg"),
+	hit_10 = preload("res://sfx/hit_10.ogg"),
 	shot_pistol = preload("res://sfx/shot_pistol.ogg"),
 	shot_laser = preload("res://sfx/shot_laser.ogg"),
 	shot_launcher = preload("res://sfx/shot_launcher.ogg"),
@@ -110,7 +124,8 @@ const SOUNDS = {
 	swap = preload("res://sfx/swap.ogg"),
 	bulwark = preload("res://sfx/bulwark.ogg"),
 	syringe = preload("res://sfx/syringe.ogg"),
-	teslacoil = preload("res://sfx/teslacoil.ogg")
+	teslacoil = preload("res://sfx/teslacoil.ogg"),
+	acid = preload("res://sfx/acid.ogg"),
 }
 
 onready var music_0 = load("res://sfx/music_0.ogg")
@@ -246,6 +261,7 @@ onready var level_configuration: Dictionary = {
 			"Templar": 80,
 			"Zealot": 80,
 			"Radiator": 25,
+			"Protean": 25,
 		},
 		'items': default_items,
 		'weapons': default_weapons,
