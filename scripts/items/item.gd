@@ -38,6 +38,9 @@ func usable() -> bool:
 func in_category(category_number:int) -> bool:
 	return category == category_number
 	
+func is_equiped() -> bool:
+	return self.get_parent() is WeaponSlot
+	
 func pickup(entity:Entity2D) -> void:
 	self._entity = entity
 	

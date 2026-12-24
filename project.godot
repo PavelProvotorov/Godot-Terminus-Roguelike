@@ -268,6 +268,11 @@ _global_script_classes=[ {
 "class": "WanderBehaviour",
 "language": "GDScript",
 "path": "res://scripts/mobs/behaviors/wander_behaviour.gd"
+}, {
+"base": "GridContainer",
+"class": "WeaponSlot",
+"language": "GDScript",
+"path": "res://scripts/ui/weapon_slot.gd"
 } ]
 _global_script_class_icons={
 "Ally": "",
@@ -321,7 +326,8 @@ _global_script_class_icons={
 "ThrowItem": "",
 "TweenAnimation2D": "",
 "UtilityClass": "",
-"WanderBehaviour": ""
+"WanderBehaviour": "",
+"WeaponSlot": ""
 }
 
 [application]

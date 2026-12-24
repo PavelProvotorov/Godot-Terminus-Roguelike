@@ -3,7 +3,7 @@ extends Node
 onready var level:Level
 onready var player:Player
 onready var root:Node2D = get_tree().get_first_node_in_group('ROOT')
-onready var depth:int = 1
+onready var depth:int = 0
 
 const GRID_SIZE = 8
 

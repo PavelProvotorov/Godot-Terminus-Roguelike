@@ -22,8 +22,12 @@ func get_damage(distance:int, offset:int) -> int:
 func on_damage(target:Entity2D, alive:bool, received_damage:int) -> void:
 	if Utility.get_chance(35):
 		target.add_buff('stun', 2)
-		
+
 func _on_turn_skip_callback(entity:Entity2D):
+	if not is_equiped():
+		return 
+		
 	if not entity == self._entity:
 		return
+		
 	entity.add_buff('bulwark', 1, true)
