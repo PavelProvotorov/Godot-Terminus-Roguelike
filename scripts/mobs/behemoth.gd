@@ -14,3 +14,6 @@ func _ready():
 func _turn_started_hook():
 	if health <= 3:
 		add_buff('strength', 10, true)
+		
+		if Utility.get_chance(25):
+			add_buff('bulwark', 1, true)

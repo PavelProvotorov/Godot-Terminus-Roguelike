@@ -29,5 +29,6 @@ func _on_turn_skip_callback(entity:Entity2D):
 		
 	if not entity == self._entity:
 		return
-		
+	
+	_audio.play_sound(self._entity.position, Resources.SOUNDS.use)
 	entity.add_buff('bulwark', 1, true)

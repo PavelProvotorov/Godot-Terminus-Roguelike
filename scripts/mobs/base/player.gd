@@ -31,8 +31,6 @@ func _ready():
 	
 func _process(delta):
 	if Input.is_action_just_pressed("ui_read"):
-#		add_buff('regeneration', 10, true)
-#		add_buff('thorns', 20, true)
 		add_buff('regeneration', 10, true)
 		recharge_ammo(10)
 		_sprite_animations.add_animation(SpriteAnimations2D.TYPE.EXPLOSION, self.level, self.position)
@@ -81,8 +79,11 @@ func check_throw_direction(direction:Vector2, throw_range:int) -> bool:
 	return false
 
 func check_move_direction(pos: Vector2) -> bool:
+	
 	_move_raycast.cast_to = pos
 	_move_raycast.force_raycast_update()
+	
+	var crippled:bool = self.is_crippled()
 	
 	if _move_raycast.is_colliding():
 		var collider = _move_raycast.get_collider()
@@ -90,7 +91,7 @@ func check_move_direction(pos: Vector2) -> bool:
 		if collider.is_in_group("LEVEL"):
 			return process_tilemap_collision(self.position + pos)
 		
-		if collider is Ally:
+		if collider is Ally and not crippled:
 			var player_pos = self.position
 			var ally_pos = collider.position
 			
@@ -109,6 +110,9 @@ func check_move_direction(pos: Vector2) -> bool:
 			emit_signal("melee_successful", true, collider)
 			return true
 	else:
+		if crippled:
+			return false
+			
 		handle_movement({
 			"start": self.position, 
 			"finish": self.position + pos,

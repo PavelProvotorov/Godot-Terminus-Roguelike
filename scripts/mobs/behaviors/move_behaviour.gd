@@ -8,7 +8,10 @@ func check() -> bool:
 	if not _entity.is_active():
 		return false
 		
-	if _entity.path.size() > 2 and _entity.is_active():
+	if _entity.is_crippled():
+		return false
+		
+	if _entity.path.size() > 2:
 		Utility.print_debug("MOVE", _entity)
 		return true
 		

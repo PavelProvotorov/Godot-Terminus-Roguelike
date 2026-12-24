@@ -16,6 +16,7 @@ onready var BUFF_LIST:Dictionary = {
 	'electrified': load("res://scenes/buffs/BuffElectrified.tscn"),
 	'thorns': load("res://scenes/buffs/BuffThorns.tscn"),
 	'bulwark': load("res://scenes/buffs/BuffBulwark.tscn"),
+	'cripple': load("res://scenes/buffs/BuffCripple.tscn"),
 }
 
 signal buff_added
@@ -148,6 +149,12 @@ func is_shielded() -> bool:
 func is_stunned() -> bool:
 	for buff in get_children():
 		if buff is BuffStun:
+			return true
+	return false
+	
+func is_crippled() -> bool:
+	for buff in get_children():
+		if buff is BuffCripple:
 			return true
 	return false
 

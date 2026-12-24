@@ -237,6 +237,9 @@ func is_shielded() -> bool:
 func is_stunned() -> bool:
 	return _buff_manager.is_stunned()
 	
+func is_crippled() -> bool:
+	return _buff_manager.is_crippled()
+	
 func is_entity_hostile(entity:Entity2D) -> bool:
 	for group in hostile_groups:
 		if entity.is_in_group(group):

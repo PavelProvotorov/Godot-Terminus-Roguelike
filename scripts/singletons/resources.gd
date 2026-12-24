@@ -54,6 +54,7 @@ onready var icon_stun = load("res://assets/icons/icon_stun.png")
 onready var icon_electrified = load("res://assets/icons/icon_electrified.png")
 onready var icon_thorns = load("res://assets/icons/icon_thorns.png")
 onready var icon_bulwark = load("res://assets/icons/icon_bulwark.png")
+onready var icon_cripple = load("res://assets/icons/icon_cripple.png")
 
 onready var sprite_blood = preload("res://scenes/Blood.tscn")
 onready var sprite_crack = preload("res://scenes/Cracks.tscn")
@@ -226,7 +227,7 @@ onready var level_configuration: Dictionary = {
 			"Insect": 100,
 			"Parasite": 50,
 			"Abomination": 25,
-			"Lurker": 25,
+			"Lurker": 35,
 		},
 		'items': default_items,
 		'weapons': default_weapons,
@@ -234,10 +235,10 @@ onready var level_configuration: Dictionary = {
 	2: {
 		'scene': location_3,
 		'enemies': {
-			"Hydra": 50,
-			"Infestinator": 25,
+#			"Hydra": 50,
+#			"Infestinator": 25,
 			"Behemoth": 50,
-			"Wart": 100,
+#			"Wart": 100,
 		},
 		'items': default_items,
 		'weapons': default_weapons,
