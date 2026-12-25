@@ -32,4 +32,3 @@ func post_move():
 func post_melee():
 	if Utility.get_chance(45):
 		target.add_buff('cripple', 2)
-		self.add_buff('strength', 2)

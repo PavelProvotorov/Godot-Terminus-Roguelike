@@ -9,6 +9,7 @@ func _ready():
 	original_name = 'bulwark'
 	resistance_modifier = -2
 	add_to_group('RESISTANCE_BUFF')
+	_sprite_animations.add_animation(SpriteAnimations2D.TYPE.BULWARK, self)
 	last_position = target.position
 
 func _on_damage_received(damage:int, attacker, receiver:Entity2D) -> void:
@@ -18,4 +19,4 @@ func _on_damage_received(damage:int, attacker, receiver:Entity2D) -> void:
 
 func _on_buff_tick_hook() -> void:
 	if last_position == target.position:
-		self.duration += 1
+		self.duration = 1

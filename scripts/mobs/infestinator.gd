@@ -1,5 +1,8 @@
 extends Enemy2D
 
+var max_creeps:int = 6
+var spawned_creeps:int = 0
+
 func _ready():
 	behaviours = [
 		RangedBehaviour.new(self, {
@@ -39,9 +42,13 @@ func post_move() -> void:
 	spawn_creep()
 
 func spawn_creep() -> void:
+	if spawned_creeps >= max_creeps:
+		return
+	
 	var hidden_cells = get_hidden_free_cells()
 	
 	if hidden_cells.size() != 0:
+		spawned_creeps += 1
 		var instance = Resources.debug_creep.instance()
 		var spawn_cell = hidden_cells.pick_random()
 		self.level.spawn_enemy(spawn_cell, instance)

@@ -27,6 +27,10 @@ func post_ranged() -> void:
 	self.update_position(target_pos, false)
 
 func post_melee() -> void:
+	
+	if Utility.get_chance(50):
+		return
+		
 	var cells:Array = self.level.get_entity_free_cells()
 	var new_pos = cells.pick_random() * 8
 	

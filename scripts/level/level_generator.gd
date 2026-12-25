@@ -209,27 +209,48 @@ func generator_add_passages() -> void:
 	var cells = _tilemap.get_used_cells_by_id(TILES.WALL)
 	
 	cells.shuffle()
-#	generator_add_entrance(entrance)
 	
 	for cell in cells:
-		var wall_count = util_count_nearby_tiles_8(cell, [TILES.WALL])
-		var floor_count = util_count_nearby_tiles_4(cell, [TILES.FLOOR])
+		var wall_count:int = util_count_nearby_tiles_8(cell, [TILES.WALL])
+		var floor_cells:Array = util_get_nearby_tiles_4(cell, [TILES.FLOOR])
+		var diagonal_cells:Array = util_get_diagonal_tiles(cell, [TILES.WALL])
 		
-		if wall_count >= 5 and wall_count <= 6 and floor_count >= 1:
-			entrance = cell
-			cells.erase(cell)
-			generator_add_entrance(cell)
-			break
+		if wall_count == 5 and diagonal_cells.size() == 2 and floor_cells.size() == 1:
+			
+			var floor_cell:Vector2 = floor_cells[0] 
+			var diagonal_one:Vector2 = diagonal_cells[0]
+			var diagonal_two:Vector2 = diagonal_cells[1]
+			var direction:Vector2 = diagonal_one - diagonal_two
+			
+			var same_axis:bool = (direction.x == 0 or direction.y == 0)
+			var distance:bool = (floor_cell.distance_to(diagonal_one) as int == 2 and floor_cell.distance_to(diagonal_two) as int == 2)
+			
+			if same_axis and distance:
+				entrance = cell
+				cells.erase(cell)
+				generator_add_entrance(cell)
+				break
 	
 	for cell in cells:
-		var wall_count = util_count_nearby_tiles_8(cell, [TILES.WALL])
-		var floor_count = util_count_nearby_tiles_4(cell, [TILES.FLOOR])
+		var wall_count:int = util_count_nearby_tiles_8(cell, [TILES.WALL])
+		var floor_cells:Array = util_get_nearby_tiles_4(cell, [TILES.FLOOR])
+		var diagonal_cells:Array = util_get_diagonal_tiles(cell, [TILES.WALL])
 		
-		if wall_count >= 5 and wall_count <= 6 and  floor_count >= 1 and cell.distance_to(entrance) >= 8:
-			exit = cell
-			cells.erase(cell)
-			generator_add_exit(exit)
-			break 
+		if wall_count == 5 and diagonal_cells.size() == 2 and floor_cells.size() == 1 and cell.distance_to(entrance) >= 8:
+			
+			var floor_cell:Vector2 = floor_cells[0] 
+			var diagonal_one:Vector2 = diagonal_cells[0]
+			var diagonal_two:Vector2 = diagonal_cells[1]
+			var direction:Vector2 = diagonal_one - diagonal_two
+			
+			var same_axis:bool = (direction.x == 0 or direction.y == 0)
+			var distance:bool = (floor_cell.distance_to(diagonal_one) as int == 2 and floor_cell.distance_to(diagonal_two) as int == 2)
+			
+			if same_axis and distance:
+				exit = cell
+				cells.erase(cell)
+				generator_add_exit(exit)
+				break 
 	pass
 
 func generator_add_entrance(cell:Vector2) -> void:
@@ -383,6 +404,14 @@ func util_get_nearby_tiles_8(cell:Vector2, tiles:Array) -> Array:
 	if _tilemap.get_cell(cell.x+1, cell.y-1) in tiles:  list.append(Vector2(cell.x+1, cell.y-1))
 	if _tilemap.get_cell(cell.x-1, cell.y+1) in tiles:  list.append(Vector2(cell.x-1, cell.y+1))
 	if _tilemap.get_cell(cell.x-1, cell.y-1) in tiles:  list.append(Vector2(cell.x-1, cell.y-1))
+	return list
+	
+func util_get_diagonal_tiles(cell:Vector2, tiles:Array) -> Array:
+	var list: Array = []
+	if _tilemap.get_cell(cell.x + 1, cell.y + 1) in tiles: list.append(Vector2(cell.x + 1, cell.y + 1))
+	if _tilemap.get_cell(cell.x + 1, cell.y - 1) in tiles: list.append(Vector2(cell.x + 1, cell.y - 1))
+	if _tilemap.get_cell(cell.x - 1, cell.y + 1) in tiles: list.append(Vector2(cell.x - 1, cell.y + 1))
+	if _tilemap.get_cell(cell.x - 1, cell.y - 1) in tiles: list.append(Vector2(cell.x - 1, cell.y - 1))
 	return list
 
 func util_get_tile_in_directon(cell:Vector2, tiles:Array, direction:Vector2) -> Array:

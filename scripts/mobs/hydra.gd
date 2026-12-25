@@ -30,4 +30,4 @@ func post_ranged():
 
 func post_melee():
 	if get_chance(25): 
-		target.add_buff('poison', 6)
+		target.add_buff('poison', 4)

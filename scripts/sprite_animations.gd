@@ -16,7 +16,8 @@ const TYPE = {
 	STRENGTH = 'strength',
 	SPEED = 'speed',
 	SLASH = 'slash',
-	SKULL = 'skull'
+	SKULL = 'skull',
+	BULWARK = 'bulwark'
 }
 
 var ANIMATIONS: Dictionary = {
@@ -33,6 +34,7 @@ var ANIMATIONS: Dictionary = {
 	TYPE.SPEED: load("res://resources/animations/AnimationSpeed.tscn"),
 	TYPE.SLASH: load("res://resources/animations/AnimationSlash.tscn"),
 	TYPE.SKULL: load("res://resources/animations/AnimationSkull.tscn"),
+	TYPE.BULWARK: load("res://resources/animations/AnimationBulwark.tscn")
 }
 var storage: Dictionary = {}
 
