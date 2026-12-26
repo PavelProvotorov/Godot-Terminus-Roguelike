@@ -40,6 +40,7 @@ func generator_generate_level() -> void:
 	generator_fill_room_centre()
 	generator_remove_room_walls([TILES.WALL, TILES.DOOR])
 	generator_add_room_arches()
+	generator_clear_stray_doors()
 	generator_add_passages()
 
 func generator_room_subdivide(x1, y1, x2, y2):
@@ -323,6 +324,30 @@ func generator_fill_room_centre() -> void:
 	
 	for cell in fill_cells:
 		_tilemap.set_cellv(cell, TILES.WALL)
+		
+func generator_clear_stray_doors():
+	var rooms = generator_get_rooms(TILES.FLOOR)
+	var doors:Array = tilemap_get_cells_in_array([TILES.DOOR])
+	var indexed:Dictionary = {}
+	
+	for idx in rooms.size():
+		var room:Array = rooms[idx]
+		for cell in room:
+			indexed[cell] = idx
+	
+	for door in doors:
+		var cells = util_get_nearby_tiles_4(door, [TILES.FLOOR])
+		var room_idxs:Dictionary = {}
+		
+		for cell in cells:
+			
+			var room_idx:int = indexed.get(cell)
+	
+			if room_idxs.has(indexed.get(cell)):
+				_tilemap.set_cellv(door, TILES.FLOOR)
+				break
+			
+			room_idxs[room_idx] = null
 
 func generator_fill_one_way_rooms(tile_check:int, tile_fill:int) -> void:
 	var rooms = generator_get_rooms(tile_check)

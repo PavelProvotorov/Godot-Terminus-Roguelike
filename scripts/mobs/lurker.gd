@@ -17,7 +17,7 @@ func _ready():
 	]
 	attack_range = 1
 	melee_damage = 2
-	health = 4
+	health = 5
 	speed = 1
 	
 func post_ambush():
